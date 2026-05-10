@@ -1,0 +1,36 @@
+---
+- name: Install CloudWatch Agent (RHEL/Amazon)
+  when: ansible_facts.os_family in ['RedHat', 'Amazon']
+  become: true
+  ansible.builtin.yum:
+    name: "{{ cwagent_pkg_url_amzn }}"
+    state: present
+    disable_gpg_check: true
+
+- name: Install CloudWatch Agent (Debian)
+  when: ansible_facts.os_family == 'Debian'
+  become: true
+  ansible.builtin.apt:
+    deb: "{{ cwagent_pkg_url_ubuntu }}"
+
+- name: Render config
+  become: true
+  ansible.builtin.template:
+    src: cwagent-config.json.j2
+    dest: "{{ cwagent_config_path }}"
+    mode: "0644"
+  notify: restart cloudwatch agent
+
+- name: Apply config
+  become: true
+  ansible.builtin.command: >
+    /opt/aws/amazon-cloudwatch-agent/bin/amazon-cloudwatch-agent-ctl
+    -a fetch-config -m ec2 -s -c file:{{ cwagent_config_path }}
+  changed_when: true
+
+- name: Ensure agent running
+  become: true
+  ansible.builtin.service:
+    name: amazon-cloudwatch-agent
+    state: started
+    enabled: true

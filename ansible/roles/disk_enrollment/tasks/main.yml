@@ -1,0 +1,20 @@
+---
+- name: Verify SSM agent is running
+  become: true
+  ansible.builtin.service:
+    name: amazon-ssm-agent
+    state: started
+    enabled: true
+
+- name: Stamp enrollment marker
+  become: true
+  ansible.builtin.copy:
+    dest: /etc/disk-monitor.enrolled
+    content: |
+      enrolled_at={{ ansible_date_time.iso8601 }}
+      enrolled_by=ansible
+      cluster={{ tags.ClusterName | default('unknown') }}
+      env={{ tags.Environment | default('unknown') }}
+    owner: root
+    group: root
+    mode: "0644"

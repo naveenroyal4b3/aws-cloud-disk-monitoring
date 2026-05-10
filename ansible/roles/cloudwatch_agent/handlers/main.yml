@@ -1,0 +1,6 @@
+---
+- name: restart cloudwatch agent
+  become: true
+  ansible.builtin.service:
+    name: amazon-cloudwatch-agent
+    state: restarted

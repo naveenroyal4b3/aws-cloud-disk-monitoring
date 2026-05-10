@@ -1,0 +1,21 @@
+# One file per AWS member account. The aws_ec2 plugin natively supports
+# `assume_role_arn`, so Ansible discovers VMs across all accounts in a
+# single inventory load — no custom scripts required.
+plugin: amazon.aws.aws_ec2
+assume_role_arn: arn:aws:iam::111111111111:role/DiskMonitorAnsibleRole
+assume_role_external_id: "{{ lookup('env', 'DISK_MON_EXTERNAL_ID') }}"
+assume_role_session_name: ansible-disk-monitor
+regions: [us-east-1, us-west-2]
+filters:
+  instance-state-name: running
+  tag:DiskMonitor: enabled
+  tag:Role: eks-worker
+hostnames: [instance-id]
+keyed_groups:
+  - { key: tags.Environment, prefix: env }
+  - { key: tags.ClusterName, prefix: eks }
+  - { key: 'account_id', prefix: acct }
+compose:
+  ansible_host: instance_id
+  ansible_connection: "'community.aws.aws_ssm'"
+  ansible_aws_ssm_region: placement.region

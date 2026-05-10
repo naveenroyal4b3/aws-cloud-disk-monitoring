@@ -1,0 +1,14 @@
+---
+- name: Verify CloudWatch Agent is publishing metrics
+  hosts: all
+  gather_facts: false
+  tasks:
+    - name: Check agent status
+      become: true
+      ansible.builtin.command: /opt/aws/amazon-cloudwatch-agent/bin/amazon-cloudwatch-agent-ctl -a status
+      register: cw_status
+      changed_when: false
+
+    - name: Show status
+      ansible.builtin.debug:
+        var: cw_status.stdout

@@ -1,0 +1,7 @@
+---
+- name: Enroll EKS worker disk monitoring
+  hosts: all
+  gather_facts: true
+  roles:
+    - cloudwatch_agent
+    - disk_enrollment

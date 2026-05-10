@@ -1,0 +1,21 @@
+{
+  "agent": { "metrics_collection_interval": {{ cwagent_metrics_collection_interval }} },
+  "metrics": {
+    "namespace": "{{ cwagent_namespace }}",
+    "append_dimensions": {
+      "InstanceId": "${aws:InstanceId}",
+      "AutoScalingGroupName": "${aws:AutoScalingGroupName}"
+    },
+    "metrics_collected": {
+      "disk": {
+        "resources": ["*"],
+        "ignore_file_system_types": ["sysfs", "devtmpfs", "tmpfs", "overlay", "squashfs"],
+        "measurement": [
+          {"name": "used_percent", "rename": "disk_used_percent", "unit": "Percent"},
+          {"name": "inodes_used_percent", "rename": "disk_inodes_used_percent", "unit": "Percent"}
+        ],
+        "metrics_collection_interval": {{ cwagent_metrics_collection_interval }}
+      }
+    }
+  }
+}

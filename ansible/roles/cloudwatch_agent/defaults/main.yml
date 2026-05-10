@@ -1,0 +1,6 @@
+---
+cwagent_pkg_url_amzn: "https://s3.amazonaws.com/amazoncloudwatch-agent/amazon_linux/amd64/latest/amazon-cloudwatch-agent.rpm"
+cwagent_pkg_url_ubuntu: "https://s3.amazonaws.com/amazoncloudwatch-agent/ubuntu/amd64/latest/amazon-cloudwatch-agent.deb"
+cwagent_config_path: /opt/aws/amazon-cloudwatch-agent/etc/amazon-cloudwatch-agent.json
+cwagent_metrics_collection_interval: 60
+cwagent_namespace: "CWAgent"

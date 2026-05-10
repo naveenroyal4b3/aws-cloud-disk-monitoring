@@ -1,0 +1,10 @@
+---
+# Default connection settings for SSM-managed VMs.
+ansible_user: ssm-user
+ansible_python_interpreter: /usr/bin/python3
+
+# CloudWatch Agent settings (overridable per group/host).
+cwagent_metrics_collection_interval: 60
+cwagent_disk_alarm_threshold: 85
+cwagent_namespace: "CWAgent"
+cwagent_log_group: "/aws/ec2/disk-monitor"
